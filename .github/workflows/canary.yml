@@ -1,0 +1,12 @@
+name: H1 synthetic pull_request_target canary
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print inert marker
+        run: printf '%s\n' 'H1_PR_TARGET_EVENT_CANARY_20261201'
